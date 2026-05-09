@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --zeus-dark: #0f0f23;
+  --zeus-accent: #00d4ff;
+  --zeus-purple: #7c3aed;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: linear-gradient(135deg, var(--zeus-dark) 0%, #1a1a2e 100%);
+  min-height: 100vh;
+  color: #fff;
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, var(--zeus-accent), var(--zeus-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-bg {
+  background: linear-gradient(90deg, var(--zeus-accent), var(--zeus-purple));
+}
+
+.card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  border-color: var(--zeus-accent);
+  transform: translateY(-2px);
+}
+
+.status-idle { background: #666; }
+.status-running { 
+  background: var(--zeus-accent);
+  animation: pulse 2s infinite;
+}
+.status-complete { background: #10b981; }
+.status-error { background: #ef4444; }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255,255,255,0.05);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--zeus-purple);
+  border-radius: 3px;
+}
